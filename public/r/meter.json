@@ -4,7 +4,7 @@
   "title": "Meter",
   "description": "A bar from 0 to max, coloured by the band the value falls in, with a mark at each band edge. Bands, colours and max are props.",
   "registryDependencies": [
-    "https://raw.githubusercontent.com/er-gaurav-sharma/design-system-apple/v1.4.0/public/r/utils.json"
+    "https://raw.githubusercontent.com/er-gaurav-sharma/design-system-apple/v1.4.1/public/r/utils.json"
   ],
   "files": [
     {

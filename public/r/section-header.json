@@ -4,7 +4,7 @@
   "title": "Section Header",
   "description": "A section heading with an optional link or control on the right.",
   "registryDependencies": [
-    "https://raw.githubusercontent.com/er-gaurav-sharma/design-system-apple/v1.4.0/public/r/utils.json"
+    "https://raw.githubusercontent.com/er-gaurav-sharma/design-system-apple/v1.4.1/public/r/utils.json"
   ],
   "files": [
     {

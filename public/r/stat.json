@@ -4,7 +4,7 @@
   "title": "Stat",
   "description": "A small label, a value and a caption, without a card around it.",
   "registryDependencies": [
-    "https://raw.githubusercontent.com/er-gaurav-sharma/design-system-apple/v1.4.0/public/r/utils.json"
+    "https://raw.githubusercontent.com/er-gaurav-sharma/design-system-apple/v1.4.1/public/r/utils.json"
   ],
   "files": [
     {
