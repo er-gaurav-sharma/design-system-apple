@@ -58,13 +58,16 @@ Two layers, one direction. **`dashboard/` may import `ui/`; `ui/` must never imp
 
 | Layer | Value |
 |---|---|
-| popover · dropdown · select content | `z-[1000]` |
 | dialog · alert-dialog overlays | `z-[1200]` |
 | dialog content · app-shell drawer | `z-[1300]` |
+| popover · dropdown · select content | `z-[1350]` |
 | tooltip content | `z-[1400]` |
 
-Pick from the ladder; don't introduce a local value. Tooltip sits above dialog on purpose —
-Why: [decisions.md](../../docs/project-memory/decisions.md#tooltip-outranks-dialog).
+Pick from the ladder; don't introduce a local value. Everything that floats from a control
+sits above dialog on purpose, because that control can be inside a modal. Popover, dropdown
+and select share one level; tooltip sits above them. Why:
+[floating content](../../docs/project-memory/decisions.md#floating-content-outranks-dialog),
+[tooltip](../../docs/project-memory/decisions.md#tooltip-outranks-dialog).
 
 ## `asChild`
 

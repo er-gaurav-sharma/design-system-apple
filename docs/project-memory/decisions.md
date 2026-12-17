@@ -85,6 +85,25 @@ until you consider the case that forces it: a tooltip attached to a control **in
 modal has to win, or it renders behind the thing it describes. The ladder is fixed and
 global — pick from it rather than introducing a local value.
 
+## Floating content outranks dialog
+
+**Rule it backs:** the z-index ladder (`.claude/rules/components.md`; rationale in
+`ui/select.tsx:72`, `ui/dropdown-menu.tsx:14` and `ui/popover.tsx:23`).
+
+Up to v1.4.0, popover, dropdown and select content sat at `z-[1000]`, below dialog content at
+`z-[1300]`. A Select placed inside a Dialog therefore opened **behind** it: the list was
+hidden by the dialog, a click where an option should be landed on the dialog or its overlay
+instead, and the value could not be changed with the mouse. Keyboard selection still
+worked, but blind. No preview put one inside the other, so nothing showed it until a
+consumer did.
+
+v1.4.1 moves all three to `z-[1350]`: above dialog content, below tooltip. It is the same
+reasoning as the tooltip above — anything that floats from a control has to outrank every
+surface that control can sit on, and a modal is one of them. Nothing is lost by it: Radix
+closes an open popover, menu or select on a click or a focus move outside it, so none of
+them stays open under a dialog that opens over the page. The three share one level so they
+never fight over which sits on top. `Select.tsx → InsideDialog` in the previews guards it.
+
 ## `Slottable` and the `asChild` regression
 
 **Rule it backs:** `<Slottable>` is mandatory when a component renders siblings alongside
