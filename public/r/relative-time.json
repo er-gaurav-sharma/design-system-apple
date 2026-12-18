@@ -4,8 +4,8 @@
   "title": "Relative Time",
   "description": "\"12 min ago\", with the full date and time in a tooltip. The time zone is a prop.",
   "registryDependencies": [
-    "https://raw.githubusercontent.com/er-gaurav-sharma/design-system-apple/v1.4.0/public/r/utils.json",
-    "https://raw.githubusercontent.com/er-gaurav-sharma/design-system-apple/v1.4.0/public/r/tooltip.json"
+    "https://raw.githubusercontent.com/er-gaurav-sharma/design-system-apple/v1.4.1/public/r/utils.json",
+    "https://raw.githubusercontent.com/er-gaurav-sharma/design-system-apple/v1.4.1/public/r/tooltip.json"
   ],
   "files": [
     {

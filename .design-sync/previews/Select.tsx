@@ -10,6 +10,13 @@ import {
   SelectSeparator,
   Label,
   Field,
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+  DialogFooter,
+  Button,
 } from "@claude-design/dashboard-ui";
 
 /**
@@ -41,4 +48,40 @@ export const Open = () => (
       </Select>
     </Field>
   </div>
+);
+
+/**
+ * An open Select inside an open Dialog — the regression guard for the z-index
+ * ladder. The list must render over the dialog panel. If it is cut off by the
+ * panel or missing, select content has dropped below dialog content again (see
+ * docs/project-memory/decisions.md, "Floating content outranks dialog").
+ */
+export const InsideDialog = () => (
+  <Dialog defaultOpen>
+    {/* onOpenAutoFocus is prevented only so this static card doesn't render with
+        the trigger focused. Real usage keeps the dialog's autofocus. */}
+    <DialogContent onOpenAutoFocus={(e) => e.preventDefault()}>
+      <DialogHeader>
+        <DialogTitle>Schedule report</DialogTitle>
+        <DialogDescription>Choose how often the report is sent.</DialogDescription>
+      </DialogHeader>
+      <Field>
+        <Label htmlFor="sel-dlg-frequency">Frequency</Label>
+        <Select defaultValue="weekly" defaultOpen>
+          <SelectTrigger id="sel-dlg-frequency">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="daily">Daily</SelectItem>
+            <SelectItem value="weekly">Weekly</SelectItem>
+            <SelectItem value="monthly">Monthly</SelectItem>
+          </SelectContent>
+        </Select>
+      </Field>
+      <DialogFooter>
+        <Button variant="secondary">Cancel</Button>
+        <Button>Save</Button>
+      </DialogFooter>
+    </DialogContent>
+  </Dialog>
 );

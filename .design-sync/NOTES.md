@@ -318,6 +318,20 @@ worth knowing before anyone "corrects" them back:
 Re-run the audit after any token change — it reads the compiled CSS, so it measures what
 actually ships.
 
+### FIXED in v1.4.1 — a Select inside a Dialog opened behind it
+
+Popover, dropdown and select content sat at `z-[1000]` on the ladder, below dialog content
+at `z-[1300]`. A consumer put a `Select` inside a `Dialog` form and the list opened
+**behind** the dialog panel: nothing appeared to happen on click, a click where an option
+should be landed on the dialog or its overlay instead, and the value never changed.
+Keyboard selection still worked, but blind. No preview had ever placed one inside the
+other.
+
+v1.4.1 moves all three to `z-[1350]` — above dialog content, below tooltip — and adds
+`Select.tsx → InsideDialog`, an open Select inside an open Dialog, so a regression shows in
+the screenshot as a list cut off by or hidden behind the panel. Rationale:
+[decisions.md](../docs/project-memory/decisions.md#floating-content-outranks-dialog).
+
 ## Environment
 
 - playwright is not a repo dependency, and the browser build in the container moves — the

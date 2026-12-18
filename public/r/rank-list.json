@@ -4,8 +4,8 @@
   "title": "Rank List",
   "description": "Numbered rows with a bar in proportion to the largest value, for a top-ten list.",
   "registryDependencies": [
-    "https://raw.githubusercontent.com/er-gaurav-sharma/design-system-apple/v1.4.0/public/r/utils.json",
-    "https://raw.githubusercontent.com/er-gaurav-sharma/design-system-apple/v1.4.0/public/r/tooltip.json"
+    "https://raw.githubusercontent.com/er-gaurav-sharma/design-system-apple/v1.4.1/public/r/utils.json",
+    "https://raw.githubusercontent.com/er-gaurav-sharma/design-system-apple/v1.4.1/public/r/tooltip.json"
   ],
   "files": [
     {

@@ -4,7 +4,7 @@
   "title": "Key Value List",
   "description": "Label and value pairs in two aligned columns, as a description list.",
   "registryDependencies": [
-    "https://raw.githubusercontent.com/er-gaurav-sharma/design-system-apple/v1.4.0/public/r/utils.json"
+    "https://raw.githubusercontent.com/er-gaurav-sharma/design-system-apple/v1.4.1/public/r/utils.json"
   ],
   "files": [
     {
